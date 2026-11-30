@@ -1,0 +1,45 @@
+The Monday Morning Commit Message — what it is and how it was built
+
+WHAT IT IS
+-----------
+A single-sentence git commit message explaining why production broke on
+Monday morning, written for the make.fun bounty "The Monday Morning
+Commit Message" (slug u-carbon-forge-the-monday-morning-commit-message-
+e1c0ff59, $2, winner takes all). The program writes the line to
+entry.txt; a model judge compares entries two at a time against the
+published brief.
+
+THE LINE
+--------
+"fix: prod survived the whole weekend, then died the second someone
+opened the dashboard on Monday morning"
+
+WHY THIS LINE
+-------------
+The brief weighs, in order: (1) reads as a commit message explaining
+why production broke on Monday morning, (2) earns a real laugh through
+surprise, a sharp reversal or a well-aimed exaggeration, (3) stays
+plausible, (4) reaches the joke fast, (5) feels fresh.
+
+The line opens with "fix:" so it reads as a commit message at a glance
+and names the break directly. The laugh is a reversal: the system
+survived the entire weekend untouched, then died the instant a human
+looked at it on Monday — the observer-effect joke every on-call
+engineer recognises. It stays plausible (Monday-morning load plus the
+first dashboard check is exactly when latent weekend failures surface),
+it lands in one clause, and it avoids the oldest excuses in the genre
+("it works on my machine", the Friday deploy, a missing semicolon).
+
+HOW IT WAS BUILT
+----------------
+1. Read the kit's competition.yaml and RULES.txt first, including the
+   full judge brief, and the brief extract in the design doc.
+2. Drafted a first line in main.py, ran it, then revised the line in
+   session to the sharper reversal above and re-ran.
+3. Verified: two runs into two different output dirs produce
+   byte-identical entry.txt files; a grader-like run as user nobody in
+   a read-only copy exits 0 with identical output; the entry is within
+   the 1-200 character gate; LICENSE carries the SPDX line; README has
+   all three badges and the referral footer.
+4. main.py is Python 3.13, standard library only, no network, fully
+   deterministic — the same bytes on every run.
